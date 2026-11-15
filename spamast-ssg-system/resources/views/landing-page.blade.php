@@ -50,18 +50,31 @@
         }
 
         nav a {
-            text-decoration: none;
-            color: #1e293b;
-            font-weight: bold;
-            font-size: 14px;
-        }
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: bold;
+    font-size: 14px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
 
-        .nav-button {
-            background: #1d4ed8;
-            color: white;
-            padding: 10px 17px;
-            border-radius: 8px;
-        }
+nav a:hover,
+nav a:focus-visible {
+    color: #2563eb;
+}
+
+.nav-button {
+    background: #1d4ed8;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-button:hover,
+.nav-button:focus-visible {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
 
         .hero {
             padding: 90px 8%;
@@ -284,7 +297,21 @@
 
             .cta {
                 margin: 0 5% 45px;
-            }
+            } 
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+}
+
+.buttons .button {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
         }
     </style>
 </head>
