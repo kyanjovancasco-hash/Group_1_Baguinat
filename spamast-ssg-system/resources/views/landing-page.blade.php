@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,181 +12,272 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --forest: #003B20;
+            --forest-light: #075C35;
+            --orange: #FF6B00;
+            --gold: #FFD34E;
+            --cream: #FFF9EF;
+            --black: #111111;
+            --light-orange: #FFC078;
+            --white: #FFFFFF;
+            --muted: #706B60;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f5f8ff;
-            color: #172554;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--cream);
+            color: var(--black);
             line-height: 1.6;
         }
 
+        /* HEADER */
+
         header {
-            background: #ffffff;
-            padding: 18px 8%;
+            background: var(--forest);
+            padding: 17px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 20px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
-            font-size: 20px;
-            font-weight: bold;
-            color: #1d4ed8;
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: .5px;
         }
 
         .logo span {
             display: block;
-            font-size: 11px;
-            color: #64748b;
-            letter-spacing: 2px;
+            font-size: 10px;
+            color: var(--cream);
+            letter-spacing: 2.5px;
+            font-weight: 600;
         }
 
         nav {
             display: flex;
-            gap: 12px;
+            gap: 25px;
             align-items: center;
         }
 
         nav a {
-    text-decoration: none;
-    color: #1e293b;
-    font-weight: bold;
-    font-size: 14px;
-    transition: color 0.2s ease, transform 0.2s ease;
-}
+            text-decoration: none;
+            color: var(--cream);
+            font-weight: 600;
+            font-size: 14px;
+            transition: .2s ease;
+        }
 
-nav a:hover,
-nav a:focus-visible {
-    color: #2563eb;
-}
+        nav a:hover {
+            color: var(--gold);
+        }
 
-.nav-button {
-    background: #1d4ed8;
-    color: white;
-    padding: 10px 17px;
-    border-radius: 8px;
-    transition: background 0.2s ease, transform 0.2s ease;
-}
+        nav .nav-button {
+            background: var(--orange);
+            color: var(--white);
+            padding: 10px 21px;
+            border-radius: 9px;
+            box-shadow: 0 5px 14px rgba(255, 107, 0, .2);
+        }
 
-.nav-button:hover,
-.nav-button:focus-visible {
-    background: #1e40af;
-    transform: translateY(-2px);
-}
+        nav .nav-button:hover {
+            background: #E95700;
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
 
         .hero {
-            padding: 90px 8%;
-            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            padding: 100px 8%;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(255, 211, 78, .15), transparent 30%),
+                linear-gradient(135deg, var(--forest), #002B17);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 40px;
+            gap: 55px;
+            min-height: 570px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(255, 211, 78, .15);
+            border-radius: 50%;
+            right: -150px;
+            bottom: -220px;
         }
 
         .hero-content {
-            max-width: 650px;
+            max-width: 660px;
+            position: relative;
+            z-index: 1;
         }
 
         .tag {
             display: inline-block;
-            background: #dbeafe;
-            color: #1d4ed8;
-            padding: 7px 14px;
+            background: rgba(255, 211, 78, .14);
+            color: var(--gold);
+            border: 1px solid rgba(255, 211, 78, .35);
+            padding: 8px 15px;
             border-radius: 30px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
         }
 
         h1 {
-            font-size: clamp(36px, 5vw, 58px);
+            font-size: clamp(38px, 5vw, 62px);
             line-height: 1.12;
-            margin-bottom: 20px;
+            margin-bottom: 23px;
+            color: var(--cream);
+            font-weight: 800;
+            letter-spacing: -1.5px;
         }
 
         h1 span {
-            color: #2563eb;
+            color: var(--gold);
         }
 
-        .hero p {
-            color: #475569;
-            font-size: 17px;
-            max-width: 560px;
-            margin-bottom: 28px;
+        .hero-content > p {
+            color: rgba(255, 249, 239, .8);
+            font-size: 16px;
+            max-width: 580px;
+            margin-bottom: 30px;
+            line-height: 1.8;
         }
 
         .buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 13px;
         }
 
         .button {
             display: inline-block;
-            padding: 13px 23px;
-            border-radius: 8px;
+            padding: 14px 25px;
+            border-radius: 10px;
             text-decoration: none;
-            font-weight: bold;
-        }
-
-        .primary {
-            background: #1d4ed8;
-            color: white;
-        }
-
-        .secondary {
-            background: white;
-            color: #1d4ed8;
-            border: 1px solid #bfdbfe;
-        }
-
-        .hero-card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            min-width: 260px;
-            max-width: 310px;
-            width: 100%;
-            box-shadow: 0 15px 40px rgba(30, 64, 175, 0.12);
-        }
-
-        .hero-card .symbol {
-            font-size: 45px;
-            margin-bottom: 15px;
-        }
-
-        .hero-card h2 {
-            font-size: 23px;
-            margin-bottom: 10px;
-        }
-
-        .hero-card p {
-            font-size: 15px;
-            margin-bottom: 0;
-        }
-
-        .features {
-            padding: 75px 8%;
+            font-weight: 700;
+            font-size: 14px;
+            transition: .25s ease;
             text-align: center;
         }
 
+        .primary {
+            background: var(--orange);
+            color: var(--white);
+            box-shadow: 0 7px 20px rgba(255, 107, 0, .23);
+        }
+
+        .primary:hover {
+            background: #E95700;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 0, .3);
+        }
+
+        .secondary {
+            background: var(--cream);
+            color: var(--forest);
+            border: 1px solid rgba(255, 211, 78, .5);
+        }
+
+        .secondary:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* HERO CARD */
+
+        .hero-card {
+            background: var(--cream);
+            padding: 35px;
+            border-radius: 22px;
+            min-width: 270px;
+            max-width: 330px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
+            border: 1px solid rgba(255, 255, 255, .5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-card .symbol {
+            width: 65px;
+            height: 65px;
+            background: var(--gold);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 23px;
+        }
+
+        .hero-card h2 {
+            font-size: 24px;
+            color: var(--forest);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .hero-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hero-card-line {
+            width: 50px;
+            height: 4px;
+            border-radius: 10px;
+            background: var(--orange);
+            margin-top: 22px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 85px 8%;
+            text-align: center;
+            background: var(--cream);
+        }
+
         .section-label {
-            color: #2563eb;
+            color: var(--orange);
             text-transform: uppercase;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
         }
 
         .features h2 {
-            font-size: 34px;
+            font-size: 35px;
+            color: var(--forest);
             margin: 10px 0;
         }
 
         .section-description {
-            color: #64748b;
-            margin-bottom: 35px;
+            color: var(--muted);
+            margin-bottom: 42px;
+            font-size: 15px;
         }
 
         .feature-grid {
@@ -198,70 +288,85 @@ nav a:focus-visible {
         }
 
         .feature {
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-            border: 1px solid #e2e8f0;
-            transition: transform 0.2s, box-shadow 0.2s;
+            background: var(--white);
+            padding: 27px 24px;
+            border-radius: 16px;
+            border: 1px solid #EDE3D3;
+            transition: .25s ease;
+            box-shadow: 0 5px 18px rgba(0, 59, 32, .035);
         }
 
         .feature:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(30, 64, 175, 0.09);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0, 59, 32, .09);
+            border-color: var(--light-orange);
         }
 
         .feature-icon {
-            font-size: 30px;
-            margin-bottom: 15px;
+            width: 55px;
+            height: 55px;
+            background: #FFF0DD;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 20px;
         }
 
         .feature h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
+            font-size: 17px;
+            color: var(--forest);
+            margin-bottom: 9px;
         }
 
         .feature p {
-            color: #64748b;
-            font-size: 14px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
         }
 
+        /* CALL TO ACTION */
+
         .cta {
-            margin: 0 8% 70px;
-            padding: 45px 25px;
-            background: #1e40af;
-            color: white;
-            border-radius: 18px;
+            margin: 0 8% 75px;
+            padding: 55px 25px;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(255, 211, 78, .15), transparent 30%),
+                linear-gradient(135deg, var(--forest), #075C35);
+            color: var(--cream);
+            border-radius: 22px;
             text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 59, 32, .15);
         }
 
         .cta h2 {
-            font-size: 30px;
+            font-size: 31px;
             margin-bottom: 10px;
         }
 
         .cta p {
-            color: #dbeafe;
-            margin-bottom: 22px;
+            color: rgba(255, 249, 239, .8);
+            margin-bottom: 25px;
+            font-size: 14px;
         }
+
+        /* FOOTER */
 
         footer {
-            padding: 25px 8%;
-            background: #ffffff;
-            color: #64748b;
+            padding: 27px 8%;
+            background: var(--forest);
+            color: rgba(255, 249, 239, .75);
             text-align: center;
-            border-top: 1px solid #e2e8f0;
-            font-size: 13px;
+            border-top: 4px solid var(--orange);
+            font-size: 12px;
         }
 
-        @media (max-width: 900px) {
-            .hero {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 65px 6%;
-            }
+        /* RESPONSIVE */
 
-            .hero-card {
-                max-width: 100%;
+        @media (max-width: 1000px) {
+            .hero {
+                padding: 75px 6%;
             }
 
             .feature-grid {
@@ -269,18 +374,74 @@ nav a:focus-visible {
             }
         }
 
-        @media (max-width: 550px) {
+        @media (max-width: 700px) {
             header {
                 padding: 16px 5%;
                 flex-wrap: wrap;
             }
 
             nav {
-                flex-wrap: wrap;
+                gap: 15px;
             }
 
             .hero {
-                padding: 50px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 65px 6%;
+                gap: 40px;
+            }
+
+            .hero-card {
+                max-width: 100%;
+            }
+
+            .features {
+                padding: 65px 6%;
+            }
+
+            .cta {
+                margin: 0 5% 50px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            header {
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            nav .nav-button {
+                padding: 8px 13px;
+            }
+
+            .hero {
+                padding: 55px 5%;
+            }
+
+            h1 {
+                font-size: 39px;
+            }
+
+            .hero-content > p {
+                font-size: 14px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .buttons .button {
+                width: 100%;
             }
 
             .features {
@@ -297,21 +458,12 @@ nav a:focus-visible {
 
             .cta {
                 margin: 0 5% 45px;
-            } 
+                padding: 40px 20px;
+            }
 
-.buttons {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 12px;
-}
-
-.buttons .button {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-}
-
+            .cta h2 {
+                font-size: 25px;
+            }
         }
     </style>
 </head>
@@ -332,9 +484,14 @@ nav a:focus-visible {
     </header>
 
     <main>
+
         <section class="hero" id="home">
+
             <div class="hero-content">
-                <span class="tag">STUDENT LEADERSHIP • CAMPUS EVENTS</span>
+
+                <span class="tag">
+                    STUDENT LEADERSHIP • CAMPUS EVENTS
+                </span>
 
                 <h1>
                     Every Event.<br>
@@ -358,29 +515,41 @@ nav a:focus-visible {
                         Explore Features
                     </a>
                 </div>
+
             </div>
 
             <div class="hero-card">
                 <div class="symbol">🎓</div>
+
                 <h2>Organize. Participate. Lead.</h2>
+
                 <p>
                     Bringing student organizations and campus activities
                     together through one organized digital platform.
                 </p>
+
+                <div class="hero-card-line"></div>
             </div>
+
         </section>
 
         <section class="features" id="features">
+
             <span class="section-label">What You Can Do</span>
+
             <h2>Everything in One Place</h2>
+
             <p class="section-description">
                 Tools to support student affairs and event management.
             </p>
 
             <div class="feature-grid">
+
                 <article class="feature">
                     <div class="feature-icon">👥</div>
+
                     <h3>Register Students</h3>
+
                     <p>
                         Organize student information and maintain
                         accessible registration records.
@@ -389,7 +558,9 @@ nav a:focus-visible {
 
                 <article class="feature">
                     <div class="feature-icon">📅</div>
+
                     <h3>Manage Events</h3>
+
                     <p>
                         Keep campus activities organized with clear
                         event information and schedules.
@@ -398,7 +569,9 @@ nav a:focus-visible {
 
                 <article class="feature">
                     <div class="feature-icon">✓</div>
+
                     <h3>Attendance</h3>
+
                     <p>
                         Record and monitor student attendance during
                         school activities and events.
@@ -407,17 +580,22 @@ nav a:focus-visible {
 
                 <article class="feature">
                     <div class="feature-icon">📋</div>
+
                     <h3>Sanctions</h3>
+
                     <p>
                         Maintain organized records of event-related
                         sanctions and student accountability.
                     </p>
                 </article>
+
             </div>
         </section>
 
         <section class="cta" id="register">
+
             <h2>Be Part of Every Campus Event</h2>
+
             <p>
                 Stay organized, stay informed, and stay involved.
             </p>
@@ -425,7 +603,9 @@ nav a:focus-visible {
             <a href="{{ route('register') }}" class="button secondary">
                 Register Now
             </a>
+
         </section>
+
     </main>
 
     <footer>

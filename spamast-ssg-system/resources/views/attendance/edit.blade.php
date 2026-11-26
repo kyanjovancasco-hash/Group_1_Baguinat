@@ -1,4 +1,4 @@
-@extends('attendance.layout')
+@extends('layouts.app')
 
 @section('title', 'Edit Attendance')
 

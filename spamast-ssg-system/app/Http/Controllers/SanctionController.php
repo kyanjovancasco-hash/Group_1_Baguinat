@@ -62,10 +62,20 @@ class SanctionController extends Controller
             ],
         ]);
 
+       
         $sanction->update($validated);
 
         return redirect()
             ->route('sanctions.index')
             ->with('success', 'Sanction record updated successfully.');
+    }
+
+    public function destroy(Sanction $sanction)
+    {
+        $sanction->delete();
+
+        return redirect()
+            ->route('sanctions.index')
+            ->with('success', 'Sanction record deleted successfully.');
     }
 }

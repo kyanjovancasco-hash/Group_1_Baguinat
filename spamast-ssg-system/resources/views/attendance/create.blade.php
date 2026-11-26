@@ -1,4 +1,5 @@
-@extends('attendance.layout')
+
+@extends('layouts.app')
 
 @section('title', 'Record Attendance')
 
@@ -10,8 +11,9 @@
 
     @if ($events->isEmpty())
         <div class="alert warn">
-            No events found. Attendance needs the events module's table (<code>events</code>) to exist and contain at least one event.
-            Pull the latest work from the team, run <code>php artisan migrate</code>, and add an event first.
+            No events found. Attendance needs the events module's table
+            (<code>events</code>) to exist and contain at least one event.
+            Run migrations and add an event first.
         </div>
     @endif
 
@@ -19,49 +21,93 @@
         <form method="POST" action="{{ route('attendance.store') }}">
             @csrf
 
+            {{-- Display validation errors --}}
+            @if ($errors->any())
+                <div class="alert warn">
+                    <strong>Please check the following:</strong>
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            {{-- Student --}}
             <div class="field">
                 <label for="student_id">Student</label>
                 <select id="student_id" name="student_id" required>
                     <option value="">Select a student</option>
+
                     @foreach ($students as $student)
-                        <option value="{{ $student->id }}" @selected(old('student_id') == $student->id)>{{ $student->name }} ({{ $student->email }})</option>
+                        <option value="{{ $student->id }}"
+                            @selected(old('student_id') == $student->id)>
+                            {{ $student->name }} ({{ $student->email }})
+                        </option>
                     @endforeach
                 </select>
             </div>
 
+            {{-- Event --}}
             <div class="field">
                 <label for="event_id">Event</label>
                 <select id="event_id" name="event_id" required>
                     <option value="">Select an event</option>
+
                     @foreach ($events as $event)
-                        <option value="{{ $event->id }}" @selected(old('event_id') == $event->id)>{{ $event->label }}</option>
+                        <option value="{{ $event->id }}"
+                            @selected(old('event_id') == $event->id)>
+                            {{ $event->label }} (ID: {{ $event->id }})
+                        </option>
                     @endforeach
                 </select>
             </div>
 
+            {{-- Status --}}
             <div class="field">
                 <label for="status">Status</label>
                 <select id="status" name="status" required>
                     @foreach ($statuses as $status)
-                        <option value="{{ $status }}" @selected(old('status', 'present') === $status)>{{ ucfirst($status) }}</option>
+                        <option value="{{ $status }}"
+                            @selected(old('status', 'present') === $status)>
+                            {{ ucfirst($status) }}
+                        </option>
                     @endforeach
                 </select>
             </div>
 
+            {{-- Attendance Time --}}
             <div class="row">
                 <div class="field">
                     <label for="time_in">Time in</label>
-                    <input type="time" id="time_in" name="time_in" value="{{ old('time_in') }}">
+                    <input
+                        type="time"
+                        id="time_in"
+                        name="time_in"
+                        value="{{ old('time_in') }}"
+                    >
                 </div>
+
                 <div class="field">
                     <label for="time_out">Time out</label>
-                    <input type="time" id="time_out" name="time_out" value="{{ old('time_out') }}">
+                    <input
+                        type="time"
+                        id="time_out"
+                        name="time_out"
+                        value="{{ old('time_out') }}"
+                    >
                 </div>
             </div>
 
+            {{-- Remarks --}}
             <div class="field">
                 <label for="remarks">Remarks (optional)</label>
-                <textarea id="remarks" name="remarks" rows="2" maxlength="255">{{ old('remarks') }}</textarea>
+                <textarea
+                    id="remarks"
+                    name="remarks"
+                    rows="2"
+                    maxlength="255"
+                >{{ old('remarks') }}</textarea>
             </div>
 
             <button class="btn" type="submit">Save attendance</button>
@@ -69,13 +115,15 @@
     </div>
 
     <script>
-        // Pre-fill "Time in" with the current local time when the form is first opened.
+        // Pre-fill Time in with the current local time.
         (function () {
             var input = document.getElementById('time_in');
+
             if (input && !input.value) {
                 var now = new Date();
                 var h = String(now.getHours()).padStart(2, '0');
                 var m = String(now.getMinutes()).padStart(2, '0');
+
                 input.value = h + ':' + m;
             }
         })();
